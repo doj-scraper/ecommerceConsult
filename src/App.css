@@ -1,0 +1,109 @@
+/* App-specific styles - STRICT ARCHITECTURAL ENFORCEMENT */
+
+/* Ensure smooth anchor routing */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Rigid focus styles (reinforced to prevent browser blurring) */
+*:focus-visible {
+  outline: 2px solid #0EA5E9; /* Sky 500 */
+  outline-offset: 0px; /* Flush against the element */
+  box-shadow: none !important;
+}
+
+/* Prevent text selection on interactive elements */
+button,
+[role="button"] {
+  user-select: none;
+}
+
+/* Ensure images don't overflow and kill default browser rounding */
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0 !important; 
+}
+
+/* -------------------------------------------------------------------------- */
+/* STRICT ANIMATION UTILITIES                                                 */
+/* -------------------------------------------------------------------------- */
+@keyframes snapIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Stripped bouncy translateY, replaced with mechanical opacity snap */
+.animate-fade-in,
+.animate-slide-up {
+  animation: snapIn 0.15s cubic-bezier(0, 0, 0.2, 1) forwards;
+  transform: none !important;
+}
+
+/* Tightened stagger delays for a more mechanical boot-up feel */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* -------------------------------------------------------------------------- */
+/* HOVER & BORDER ENFORCEMENT (Replacing "Slop")                              */
+/* -------------------------------------------------------------------------- */
+
+/* Re-routing soft card lifts to rigid terminal snaps */
+.card-lift {
+  transition: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.card-lift:hover {
+  background-color: #0F172A !important; /* slate-900 */
+  border-color: #0EA5E9 !important; /* sky-500 */
+}
+
+/* Re-routing soft gradient masks to hard architectural accent lines */
+.gradient-border {
+  position: relative;
+  border: 1px solid #1E293B !important; /* slate-800 */
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #0EA5E9; /* Solid sky-500 top border instead of full mask */
+  pointer-events: none;
+  mask: none !important;
+  -webkit-mask: none !important;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion preferences - Highly optimized */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
